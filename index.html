@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Money Timer</title>
+
+<style>
+
+body{
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial;
+display:flex;
+align-items:center;
+justify-content:center;
+height:100vh;
+background:#0f0f0f;
+color:white;
+margin:0;
+}
+
+.container{
+text-align:center;
+background:#1b1b1b;
+padding:40px;
+border-radius:14px;
+width:320px;
+}
+
+.money{
+font-size:56px;
+margin:20px 0;
+font-weight:600;
+font-variant-numeric: tabular-nums;
+letter-spacing:1px;
+}
+
+.micro{
+font-size:0.45em;
+opacity:0.8;
+}
+
+.time{
+opacity:0.6;
+margin-bottom:20px;
+font-variant-numeric: tabular-nums;
+}
+
+button{
+padding:10px 16px;
+margin:5px;
+border:none;
+border-radius:8px;
+font-size:14px;
+cursor:pointer;
+}
+
+.start{background:#22c55e;color:white;}
+.stop{background:#ef4444;color:white;}
+.reset{background:#3b82f6;color:white;}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="money">
+<span id="main">0.00</span><span class="micro" id="micro">00</span>
+</div>
+
+<div class="time" id="time">00:00:00</div>
+
+<button class="start" onclick="startTimer()">Start</button>
+<button class="stop" onclick="stopTimer()">Stop</button>
+<button class="reset" onclick="resetTimer()">Reset</button>
+
+</div>
+
+<script>
+
+const hourlyRate = 27.50
+
+let startTime = null
+let elapsedBeforePause = 0
+let running = false
+let interval
+
+function startTimer(){
+
+if(running) return
+
+running = true
+startTime = performance.now()
+
+interval = setInterval(update,16)
+
+}
+
+function stopTimer(){
+
+if(!running) return
+
+running = false
+elapsedBeforePause += performance.now() - startTime
+clearInterval(interval)
+
+}
+
+function resetTimer(){
+
+running = false
+clearInterval(interval)
+startTime = null
+elapsedBeforePause = 0
+update()
+
+}
+
+function update(){
+
+let elapsed = elapsedBeforePause
+
+if(running){
+elapsed += performance.now() - startTime
+}
+
+let seconds = elapsed / 1000
+let earned = seconds * (hourlyRate / 3600)
+
+let value = earned.toFixed(4)
+
+let main = value.slice(0,-2)
+let micro = value.slice(-2)
+
+document.getElementById("main").textContent = main
+document.getElementById("micro").textContent = micro
+
+let hrs = Math.floor(seconds/3600)
+let mins = Math.floor((seconds%3600)/60)
+let secs = Math.floor(seconds%60)
+
+document.getElementById("time").textContent =
+`${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`
+
+}
+
+update()
+
+</script>
+
+</body>
+</html>
