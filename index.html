@@ -12,14 +12,14 @@ display:flex;
 align-items:center;
 justify-content:center;
 height:100vh;
-background:#0f0f0f;
+background:#1b1b1b;
 color:white;
 margin:0;
 }
 
 .container{
 text-align:center;
-background:#1b1b1b;
+background:#0f0f0f;
 padding:40px;
 border-radius:14px;
 width:320px;
@@ -40,7 +40,23 @@ opacity:0.8;
 
 .time{
 opacity:0.6;
-margin-bottom:20px;
+margin-bottom:18px;
+font-variant-numeric: tabular-nums;
+}
+
+.rate{
+margin-bottom:14px;
+}
+
+.rate input{
+width:80px;
+padding:6px 8px;
+border-radius:6px;
+border:none;
+background:#1b1b1b;
+color:white;
+text-align:center;
+font-size:14px;
 font-variant-numeric: tabular-nums;
 }
 
@@ -70,6 +86,10 @@ cursor:pointer;
 
 <div class="time" id="time">00:00:00</div>
 
+<div class="rate">
+<input id="rateInput" type="number" step="0.01" value="27.50">
+</div>
+
 <button class="start" onclick="startTimer()">Start</button>
 <button class="stop" onclick="stopTimer()">Stop</button>
 <button class="reset" onclick="resetTimer()">Reset</button>
@@ -78,12 +98,16 @@ cursor:pointer;
 
 <script>
 
-const hourlyRate = 27.50
+let hourlyRate = 27.50
 
 let startTime = null
 let elapsedBeforePause = 0
 let running = false
 let interval
+
+document.getElementById("rateInput").addEventListener("input", e=>{
+hourlyRate = parseFloat(e.target.value) || 0
+})
 
 function startTimer(){
 
